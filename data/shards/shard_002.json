@@ -1,0 +1,42 @@
+{
+  "shard": "shard_002",
+  "generated_at": "2026-12-23T00:46:06Z",
+  "schema_version": 2,
+  "metrics": {
+    "records": 29,
+    "buckets": 15,
+    "avg_score": 0.514,
+    "load_factor": 0.547
+  },
+  "entries": [
+    {"id": "e83bf2263e4ba7abb91eb1e93c2312272bdc4339f6b6cfe2e072508f22a38b00", "score": 0.5817, "weight": 6},
+    {"id": "12cada6984898578cc2642b575bc64f52afa796ce4867777e7f922b0bd4da98c", "score": 0.6071, "weight": 65},
+    {"id": "ce8c38b29e929c4428320ed6b1bb7d43c89d5ddb91454e234a880468532c9170", "score": 0.3405, "weight": 87},
+    {"id": "97b50cb63d86aaaf2d48fa0604886bd754ccd6a62d5650fb66b9867439291bfb", "score": 0.4813, "weight": 49},
+    {"id": "01bc16afaf2e7877cca53ccf2b82cb372b7474a61e4ac768545f37900156081f", "score": 0.6321, "weight": 16},
+    {"id": "54c972cee011c49b09c99ada067362cca0a9d241cc1db42cc024d25c4992f581", "score": 0.124, "weight": 71},
+    {"id": "05352231fa0829bdb6e9d3c51a980c6a2ba915150e22af8a7925b81bbe75d359", "score": 0.4773, "weight": 92},
+    {"id": "db9c6d68de7b47f778f4f553dbabaf458a5d6a23b7aa33fb3839ce6dc9e4fc38", "score": 0.6028, "weight": 86},
+    {"id": "30da9dcee42f665dbdd9d161cd88aed24c7c21db57705ba9bcab29dc0c646135", "score": 0.0901, "weight": 3},
+    {"id": "27ff4c29461df3c896cc90338ac1fb611ddefdfbdbef3b347411d93ca7bc1dbc", "score": 0.6741, "weight": 63},
+    {"id": "0ec0c7fec86ac660e373008f3b546a824346b130b457010a77396849e76ee186", "score": 0.4164, "weight": 84},
+    {"id": "31dc1f90e8cff73537d322cb60b650830b88ecb1cc4396acc522bffc7f0fbfad", "score": 0.4744, "weight": 54},
+    {"id": "0f60aaf1bb194a1b8b4105b95eae5c6ce3d01f02dfb0037c4882d3b347d0fd9b", "score": 0.6555, "weight": 69},
+    {"id": "fc87128ba8c28463e2d988e458975c2d8f5a16fe489ea5606677895c7818f706", "score": 0.4351, "weight": 83},
+    {"id": "1ce7f4d98d715abd9d78b1cef6f461d4e93081c0f89664e81184939aef7f7889", "score": 0.2953, "weight": 68},
+    {"id": "e38c62e002f98d031e8644fc42925d90b245a555b72576d62c7f7e2203a6a06b", "score": 0.4233, "weight": 45},
+    {"id": "193cb66bc74edc896ecfc79ed3135c0b50620a8e685307130e8206d200630ef1", "score": 0.8217, "weight": 59},
+    {"id": "78eb7a7f46e5e4f1e59fbcb983d56fe4af4f79ca123c4b2dd497395bda635268", "score": 0.9872, "weight": 43},
+    {"id": "747521f2f99124a1aefeca6dea873cc0d2de75f9cc82eb142eb0b8591d28182a", "score": 0.1529, "weight": 51},
+    {"id": "38d3a211f82bbf04595b84f309f8597f8e3dc26754fc87efbdc75b3582d10938", "score": 0.7851, "weight": 37},
+    {"id": "143f3094a8ecfd0d0219aaa326b8ef61d9639c6d508156b6d57a2eda5d4d2aed", "score": 0.366, "weight": 99},
+    {"id": "3c8c9d34246ec46f9ddca303ebebf27f9351cd8c588fced01a289cf9928593e1", "score": 0.4398, "weight": 53},
+    {"id": "b659c2a59d1af940e54e64c5e2723abe0135d02214da4016d55f538a4bd7b68d", "score": 0.9615, "weight": 76},
+    {"id": "cfb3c765969bafbe987c893c73b08ed67633010e00981cfc1dc0ed19da41b966", "score": 0.3328, "weight": 42},
+    {"id": "4134cf7bf1ce627b0e5f0ef820b266dd3a43c6bcd18c8e23846d1bf47bbeb351", "score": 0.5782, "weight": 93},
+    {"id": "cf0a4c0023e51411b00435516798d5c4185874419ed7d7156aca3a937b9a383b", "score": 0.3304, "weight": 58},
+    {"id": "f09b33d098051971a5cb2866a5f66492542e4b7e841c6a3163a06f649cc1691a", "score": 0.9893, "weight": 65},
+    {"id": "caa93e6e50b55c4133add17415eceae87111bea7b2d897b90c6112ec623ac121", "score": 0.6723, "weight": 100},
+    {"id": "48c37a290be63cb7cbb29f579d911dc999829a9612b4c12882d967f4b973eb47", "score": 0.1766, "weight": 75}
+  ]
+}

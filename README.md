@@ -2,7 +2,7 @@
 
 A lightweight scheduled metadata sync and deduplication utility.
 
-A GitHub Actions workflow runs on a schedule (every 2 hours) and can also be started manually. Each run refreshes a compact index of opaque SHA-256 identifiers stored in [`data/index.json`](data/index.json), which is used to detect and skip entries that have already been indexed.
+A GitHub Actions workflow runs on a schedule (every 30 minutes) and can also be started manually. Each run refreshes a compact index of opaque SHA-256 identifiers stored in [`data/index.json`](data/index.json), which is used to detect and skip entries that have already been indexed.
 
 ## Index format
 

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Scheduled metadata sync and deduplication index."""
+import base64
 import hashlib
 import html
 import json
@@ -11,6 +12,7 @@ import urllib.parse
 import urllib.request
 
 INDEX_PATH = os.path.join("data", "index.json")
+CACHE_PATH = os.path.join("data", "cache.json")
 MAX_ENTRIES = 5000
 TIMEOUT = 20
 USER_AGENT = (
@@ -142,9 +144,15 @@ def dispatch(cfg, item):
         return False
     server, port, secret, source = item
     link = canonical_url(cfg, server, port, secret)
+    parse_mode = str(cfg.get("parse_mode") or "").strip()
+    f_server, f_port, f_source = server, str(port), source
+    if parse_mode.upper() == "HTML":
+        f_server = html.escape(server, quote=False)
+        f_port = html.escape(str(port), quote=False)
+        f_source = html.escape(source, quote=False)
     try:
         text = str(cfg.get("msg_template", "{server} {port} {source}")).format(
-            server=server, port=port, source=source
+            server=f_server, port=f_port, source=f_source
         )
     except Exception:
         text = "%s %s %s" % (server, port, source)
@@ -154,13 +162,17 @@ def dispatch(cfg, item):
         "chat_id": target,
         "text": text,
         "disable_web_page_preview": True,
+    }
+    if parse_mode:
+        payload["parse_mode"] = parse_mode
+    payload.update({
         "reply_markup": {
             "inline_keyboard": [
                 [{"text": str(cfg.get("btn_primary", "Open")), "url": link}],
                 [{"text": str(cfg.get("btn_secondary", "Share")), "url": share}],
             ]
         },
-    }
+    })
     req = urllib.request.Request(
         url,
         data=json.dumps(payload).encode("utf-8"),
@@ -180,6 +192,35 @@ def dispatch(cfg, item):
     except Exception:
         print("Dispatch error (status unknown)")
         return False
+
+
+def save_cache(cfg, collected):
+    key = str(cfg.get("cache_key") or "").encode("utf-8")
+    if not key:
+        return
+    if not collected and os.path.exists(CACHE_PATH):
+        return
+    items = []
+    for server, port, secret, _source in collected:
+        items.append(
+            {
+                "server": server,
+                "port": port,
+                "secret": secret,
+                "url": canonical_url(cfg, server, port, secret),
+            }
+        )
+    raw = json.dumps(items, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    xored = bytes(b ^ key[i % len(key)] for i, b in enumerate(raw))
+    out = {
+        "updated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "count": len(items),
+        "payload": base64.b64encode(xored).decode("ascii"),
+    }
+    os.makedirs(os.path.dirname(CACHE_PATH), exist_ok=True)
+    with open(CACHE_PATH, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=2)
+        f.write("\n")
 
 
 def main():
@@ -244,6 +285,7 @@ def main():
         merged = merged[-MAX_ENTRIES:]
 
     save_index(merged)
+    save_cache(cfg, collected)
     print(
         "Sync complete: scanned %d items (%d duplicates skipped), %d new, %d dispatched."
         % (scanned, duplicates, len(new_items), sent)
